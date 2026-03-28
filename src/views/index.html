@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardian Film Reviews</title>
+  <link rel="stylesheet" href="/public/style.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+  <header>
+    <h1>Guardian Film Reviews</h1>
+  </header>
+
+  <main>
+    <form class="filters" hx-get="/reviews" hx-target="#results" hx-trigger="submit" hx-push-url="false">
+      <div class="filter-row">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search titles..."
+          hx-get="/reviews"
+          hx-trigger="keyup changed delay:300ms"
+          hx-target="#results"
+          hx-include=".filters"
+          hx-push-url="false"
+        >
+        <select name="genre" hx-get="/reviews" hx-trigger="change" hx-target="#results" hx-include=".filters" hx-push-url="false">
+          <option value="">All genres</option>
+          {{GENRE_OPTIONS}}
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <label>
+          Rating:
+          <select name="min_rating" hx-get="/reviews" hx-trigger="change" hx-target="#results" hx-include=".filters" hx-push-url="false">
+            <option value="">Min</option>
+            <option value="1">1★</option>
+            <option value="2">2★</option>
+            <option value="3">3★</option>
+            <option value="4">4★</option>
+            <option value="5">5★</option>
+          </select>
+          –
+          <select name="max_rating" hx-get="/reviews" hx-trigger="change" hx-target="#results" hx-include=".filters" hx-push-url="false">
+            <option value="">Max</option>
+            <option value="1">1★</option>
+            <option value="2">2★</option>
+            <option value="3">3★</option>
+            <option value="4">4★</option>
+            <option value="5">5★</option>
+          </select>
+        </label>
+        <label>
+          Year:
+          <input type="number" name="year_from" placeholder="From" min="1900" max="2030"
+            hx-get="/reviews" hx-trigger="change" hx-target="#results" hx-include=".filters" hx-push-url="false">
+          –
+          <input type="number" name="year_to" placeholder="To" min="1900" max="2030"
+            hx-get="/reviews" hx-trigger="change" hx-target="#results" hx-include=".filters" hx-push-url="false">
+        </label>
+      </div>
+    </form>
+
+    <div id="results" hx-get="/reviews" hx-trigger="load" hx-push-url="false">
+      <p class="loading">Loading reviews...</p>
+    </div>
+  </main>
+</body>
+</html>
